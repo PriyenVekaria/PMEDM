@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EDM Combination Finder</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: url("img.png") no-repeat center center fixed;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+}
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            width: 400px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #2a5298;
+        }
+
+        label {
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0 15px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #2a5298;
+            box-shadow: 0 0 5px rgba(42,82,152,0.3);
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #2a5298;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #1e3c72;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+            text-align: center;
+            color: #333;
+        }
+
+        .unit {
+            font-size: 12px;
+            color: gray;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>EDM Output Finder</h2>
+
+    <label>Gap Voltage (Volts)</label>
+    <input id="in1" type="number" placeholder="Enter Gap Voltage">
+
+    <label>Peak Current (Amps)</label>
+    <input id="in2" type="number" placeholder="Enter Peak Current">
+
+    <label>Pulse ON Time (µs)</label>
+    <input id="in3" type="number" placeholder="Enter Pulse ON Time">
+
+    <label>Pulse OFF Time (µs)</label>
+    <input id="in4" type="number" placeholder="Enter Pulse OFF Time">
+
+    <button onclick="findOutput()">Find Output</button>
+
+    <h3 id="result"></h3>
+</div>
+
+<script>
+const data = [
+    {a:60, b:1, c:2, d:2, out1:0.008695, out2:1.142},
+    {a:60, b:1, c:2, d:9, out1:0.009675, out2:1.298},
+    {a:60, b:1, c:12, d:2, out1:0.007640333, out2:1.254483333},
+    {a:60, b:1, c:12, d:9, out1:0.008099, out2:1.4865},
+    {a:60, b:3, c:2, d:2, out1:0.007976, out2:1.383},
+    {a:60, b:3, c:2, d:9, out1:0.009631, out2:1.5995},
+    {a:60, b:3, c:12, d:2, out1:0.007596333, out2:1.555983333},
+    {a:60, b:3, c:12, d:9, out1:0.009772667, out2:1.696466667},
+    {a:70, b:1, c:2, d:2, out1:0.007568, out2:1.1346},
+    {a:70, b:1, c:2, d:9, out1:0.010940667, out2:1.259566667},
+    {a:70, b:1, c:12, d:2, out1:0.008906, out2:1.21605},
+    {a:70, b:1, c:12, d:9, out1:0.0128, out2:1.265},
+    {a:70, b:3, c:2, d:2, out1:0.008199, out2:1.4966},
+    {a:70, b:3, c:2, d:9, out1:0.010896667, out2:1.561066667},
+    {a:70, b:3, c:12, d:2, out1:0.008862, out2:1.51755},
+    {a:70, b:3, c:12, d:9, out1:0.011038333, out2:1.658033333},
+];
+
+function findOutput(){
+    let i1 = parseInt(document.getElementById("in1").value);
+    let i2 = parseInt(document.getElementById("in2").value);
+    let i3 = parseInt(document.getElementById("in3").value);
+    let i4 = parseInt(document.getElementById("in4").value);
+
+    let result = data.find(row =>
+        row.a === i1 &&
+        row.b === i2 &&
+        row.c === i3 &&
+        row.d === i4
+    );
+
+    if(result){
+        document.getElementById("result").innerText =
+            "Material Removal Rate (g/min): " + result.out1 +
+            " | Surface Roughness (µm): " + result.out2;
+    } else {
+        document.getElementById("result").innerText = "No match found";
+    }
+}
+</script>
+
+</body>
+</html>
